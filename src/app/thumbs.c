@@ -335,6 +335,7 @@ void matuwall_app_thumbs_retarget(struct matuwall_app *app) {
 	matuwall_log_info("thumbnail", "target now %ux%u", tw, th);
 	matuwall_worker_retarget(app->workers, tw, th);
 	// stale thumbnails in the window queue again, visible ones first
+	app->thumbs.priority_set = false;
 	matuwall_app_thumbs_prioritize_visible(app);
 }
 
