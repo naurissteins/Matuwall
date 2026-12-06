@@ -223,9 +223,10 @@ static void handle_pointer_button(void *user_data, struct wl_surface *surface,
 	}
 	size_t hit = SIZE_MAX;
 	int64_t slot = 0;
+	int64_t now_ms = matuwall_now_ms();
 	if (surface == app->layer.wl_surface) {
-		double scroll = matuwall_animation_scroll(
-			&app->animation, matuwall_now_ms());
+		double scroll =
+			matuwall_animation_scroll(&app->animation, now_ms);
 		hit = matuwall_layout_hit(&app->layout, &app->panel, scroll,
 			app->scan.count, &slot, x, y);
 	}
@@ -238,8 +239,13 @@ static void handle_pointer_button(void *user_data, struct wl_surface *surface,
 		}
 		return;
 	}
-	matuwall_grid_select(&app->grid, &app->layout,
-		(uint32_t)app->panel.height, hit, slot);
+	// keys or a scroll may have moved the selection off the still pointer
+	size_t previous = app->grid.selected;
+	int64_t previous_cursor = app->grid.cursor;
+	if (matuwall_grid_select(&app->grid, &app->layout,
+		    (uint32_t)app->panel.height, hit, slot)) {
+		selection_changed(app, previous, previous_cursor, now_ms);
+	}
 	pick(app);
 }
 
