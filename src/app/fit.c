@@ -121,8 +121,8 @@ static void start_probe(struct matuwall_app *app) {
 
 void matuwall_app_fit_follow(struct matuwall_app *app) {
 	struct matuwall_layer *backdrop = &app->backdrop;
-	// the backdrop spans the output, so its configures already follow it
-	if (backdrop->wl_surface != NULL) {
+	// a live backdrop spans the output, so its configures follow it
+	if (backdrop->wl_surface != NULL && !backdrop->closed) {
 		if (backdrop->layout_dirty && backdrop->configured) {
 			backdrop->layout_dirty = false;
 			take_output_size(
