@@ -263,7 +263,7 @@ static bool save_index(const struct matuwall_order *order,
 			sizeof(tmp)) {
 		return false;
 	}
-	int fd = mkstemp(tmp);
+	int fd = mkostemp(tmp, O_CLOEXEC);
 	if (fd < 0) {
 		return false;
 	}
