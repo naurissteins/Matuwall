@@ -206,6 +206,10 @@ bool matuwall_outputs_select(struct matuwall_outputs *outputs, const char *name,
 }
 
 void matuwall_output_enter(struct wl_output *output, bool entered) {
+	// libwayland passes NULL for an output proxy already destroyed
+	if (output == NULL) {
+		return;
+	}
 	struct matuwall_output_entry *entry = wl_output_get_user_data(output);
 	if (entry != NULL) {
 		entry->entered = entered;
