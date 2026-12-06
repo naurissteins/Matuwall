@@ -58,7 +58,7 @@ static bool write_state(const char *leaf, const char *data, size_t length) {
 			sizeof(tmp)) {
 		return false;
 	}
-	int fd = mkstemp(tmp);
+	int fd = mkostemp(tmp, O_CLOEXEC);
 	if (fd < 0) {
 		return false;
 	}

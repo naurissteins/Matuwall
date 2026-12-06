@@ -228,7 +228,7 @@ void matuwall_cache_write(const struct matuwall_cache_key *key,
 		sizeof(tmp)) {
 		return;
 	}
-	int fd = mkstemp(tmp);
+	int fd = mkostemp(tmp, O_CLOEXEC);
 	if (fd < 0) {
 		return;
 	}
