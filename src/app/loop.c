@@ -134,11 +134,15 @@ static bool render_if_needed(struct matuwall_app *app) {
 static void restore_selection(struct matuwall_app *app) {
 	app->initial_index = SIZE_MAX;
 	const char *output = matuwall_app_output(app);
+	size_t shown = app->grid.selected;
 	// a compositor-chosen output is named by enter, after the first frame
 	if (output == NULL && matuwall_selection_has_outputs() &&
 		wl_display_roundtrip(app->display) >= 0) {
 		output = matuwall_app_output(app);
 	}
+	// input inside that roundtrip wins, revert still gets the path
+	bool touched = !app->running || app->applied_since_open ||
+		       app->grid.selected != shown;
 	char *path = app->initial_path;
 	if (!matuwall_selection_load_for(
 		    output, path, sizeof(app->initial_path))) {
@@ -149,6 +153,11 @@ static void restore_selection(struct matuwall_app *app) {
 			continue;
 		}
 		app->initial_index = i;
+		if (touched) {
+			matuwall_log_info(
+				"state", "input came first, not restored");
+			return;
+		}
 		if (matuwall_grid_select(&app->grid, &app->layout,
 			    (uint32_t)app->panel.height, i, (int64_t)i)) {
 			matuwall_animation_snap(&app->animation, &app->layout,
