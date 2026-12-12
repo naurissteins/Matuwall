@@ -70,12 +70,21 @@ static bool collect_array_text(char *text, size_t text_size, FILE *fp,
 				}
 			} else if (c == '"') {
 				in_quote = true;
+			} else if (c == '#') {
+				// comment runs to the end of this line
+				text[scan] = '\0';
+				len = scan;
+				break;
 			} else if (c == '[') {
 				depth++;
-			} else if (c == ']') {
-				if (--depth == 0) {
-					return true;
+			} else if (c == ']' && --depth == 0) {
+				if (!bare_token_ok(text + scan + 1)) {
+					snprintf(err, err_size,
+						"%s:%d: text after array", name,
+						*line);
+					return false;
 				}
+				return true;
 			}
 		}
 
@@ -192,7 +201,7 @@ static bool parse_section(char *line, char *section, const char *name,
 		return false;
 	}
 	*close = '\0';
-	const char *inner = line + 1;
+	const char *inner = trim(line + 1);
 	if (inner[0] == '\0' || strlen(inner) >= TOML_SECTION_MAX) {
 		snprintf(err, err_size, "%s:%d: invalid section name", name,
 			lineno);

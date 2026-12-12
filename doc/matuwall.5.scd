@@ -15,7 +15,7 @@ sections produce a warning and are ignored.
 
 The supported TOML subset has _[section]_ tables and _key = value_ pairs. Values
 may be double-quoted strings, integers, booleans, or arrays of double-quoted
-strings. _#_ starts a comment. Comments are not allowed inside arrays.
+strings. _#_ starts a comment outside quotes, also inside multi-line arrays.
 
 # SECTIONS
 
