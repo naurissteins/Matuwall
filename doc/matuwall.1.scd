@@ -80,7 +80,7 @@ Colors use _"#rrggbb"_, _"#rrggbbaa"_, or _none_; quote hex colors in the shell.
 
 *--height* _HEIGHT_
 	Set _thumbnail.height_ to an integer from 1 to 16384, or _auto_ to follow
-	the output's aspect.
+	the aspect of the output's usable area.
 
 *--hook* _COMMAND_
 	Replace the configured _hooks.on_apply_ list. Later occurrences append in
@@ -300,6 +300,9 @@ _$XDG_CONFIG_HOME/matuwall/config.toml_, _~/.config/matuwall/config.toml_
 
 _$XDG_STATE_HOME/matuwall/last-selection_, _~/.local/state/matuwall/last-selection_
 	Last successfully applied wallpaper.
+
+_$XDG_STATE_HOME/matuwall/last-selection-outputs_, _~/.local/state/matuwall/last-selection-outputs_
+	Last applied wallpaper per output, for applies that used _{output}_.
 
 _$XDG_STATE_HOME/matuwall/matuwall.log_, _~/.local/state/matuwall/matuwall.log_
 	Diagnostic log.

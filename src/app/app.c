@@ -44,8 +44,10 @@ static bool wait_for_configure(
 		}
 	}
 	if (!layer->configured) {
-		matuwall_log_error("wayland",
-			"compositor did not provide usable surface dimensions");
+		matuwall_log_error("wayland", "%s",
+			layer->closed ? "compositor closed the surface"
+				      : "compositor did not provide usable "
+					"surface dimensions");
 		return false;
 	}
 	return true;
@@ -143,7 +145,8 @@ bool matuwall_app_init(struct matuwall_app *app,
 	struct matuwall_layer_panel panel = matuwall_app_fit_panel(app);
 	matuwall_log_info("output", "%ux%u, grid %ux%u, preview %s",
 		app->output_width, app->output_height, app->layout.columns,
-		app->visible_rows, preview ? "on" : "off");
+		app->visible_rows,
+		app->backdrop.wl_surface != NULL ? "on" : "off");
 	if (!preview) {
 		matuwall_layer_set_panel(&app->layer, &panel);
 	} else if (!matuwall_layer_create(&app->layer, &app->registry,
