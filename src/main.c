@@ -105,7 +105,10 @@ int main(int argc, char *argv[]) {
 		return print_current(options.output_name);
 	}
 
-	matuwall_log_start(MATUWALL_VERSION);
+	// a pure query leaves no state behind; warnings still reach stderr
+	if (options.action != MATUWALL_CLI_PRINT_CONFIG) {
+		matuwall_log_start(MATUWALL_VERSION);
+	}
 	tune_allocator();
 	struct matuwall_config config;
 	if (!load_config(&options, &config, err, sizeof(err))) {
