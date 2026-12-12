@@ -286,6 +286,7 @@ error and the log.
 Diagnostics are written to _$XDG_STATE_HOME/matuwall/matuwall.log_, or
 _~/.local/state/matuwall/matuwall.log_. The log is limited to 256 KiB and keeps
 two rotated copies. Paths may appear in it, but hook arguments are not logged.
+*--print-config*, *--diagnose*, and *--current* do not write it.
 
 # CONFIGURATION
 
