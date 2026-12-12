@@ -188,9 +188,9 @@ strings. _#_ starts a comment. Comments are not allowed inside arrays.
 	value regenerates thumbnails at the new size. A tile larger than the
 	output is clipped; the panel never grows past it.
 
-	*height* may be _"auto"_: the tile takes the output's aspect at the given
-	width, so a portrait monitor gets portrait tiles. It follows rotation and
-	mode changes while open.
+	*height* may be _"auto"_: the tile takes the aspect of the output's usable
+	area (the output minus bars) at the given width, so a portrait monitor gets
+	portrait tiles. It follows rotation and mode changes while open.
 
 ## [colors]
 
