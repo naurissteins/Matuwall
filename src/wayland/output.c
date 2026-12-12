@@ -216,26 +216,25 @@ void matuwall_output_enter(struct wl_output *output, bool entered) {
 	}
 }
 
+static const struct matuwall_output_entry *entered_entry(
+	const struct matuwall_outputs *outputs) {
+	const struct matuwall_output_entry *entry = outputs->head;
+	while (entry != NULL && !entry->entered) {
+		entry = entry->next;
+	}
+	return entry;
+}
+
 struct wl_output *matuwall_outputs_entered(
 	const struct matuwall_outputs *outputs) {
-	for (const struct matuwall_output_entry *entry = outputs->head;
-		entry != NULL; entry = entry->next) {
-		if (entry->entered) {
-			return entry->proxy;
-		}
-	}
-	return NULL;
+	const struct matuwall_output_entry *entry = entered_entry(outputs);
+	return entry != NULL ? entry->proxy : NULL;
 }
 
 const char *matuwall_outputs_entered_name(
 	const struct matuwall_outputs *outputs) {
-	for (const struct matuwall_output_entry *entry = outputs->head;
-		entry != NULL; entry = entry->next) {
-		if (entry->entered) {
-			return entry->name;
-		}
-	}
-	return NULL;
+	const struct matuwall_output_entry *entry = entered_entry(outputs);
+	return entry != NULL ? entry->name : NULL;
 }
 
 void matuwall_outputs_finish(struct matuwall_outputs *outputs) {
